@@ -4,6 +4,11 @@
       "version": 1,
       "createdAt": "2026-07-09T12:50:10.691Z",
       "note": "première maquette complète — charte ALPI, tous les écrans"
+    },
+    {
+      "version": 2,
+      "createdAt": "2026-07-09T15:45:51.615Z",
+      "note": "panneau démo (rôles, licence, scénarios), espace à onglets, inventaire matériel complet (scan, demandes), bibliothèque réelle (566 documents)"
     }
   ]
 }

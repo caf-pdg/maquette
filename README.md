@@ -2,6 +2,8 @@
 
 Maquettes cliquables du nouveau site du **Club Alpin Français — Pays de Gex**, versionnées et datées.
 
+**🔗 En ligne : https://caf-pdg.github.io/maquette/** (GitHub Pages)
+
 > ⚠️ Contenu de **démonstration** (données fictives). Ce dépôt est public pour l'hébergement ; il n'est pas indexé (`robots.txt` + `noindex`).
 
 ## Structure
