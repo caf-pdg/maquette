@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAF Pays de Gex — maquette du nouveau site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ Charte reprise du CSS d'ALPI (sorties.ffcam.fr) ============
+     Bleu #4bbedb (primaire, foncé #3597b5) · Vert #6dc746 · Orange #ff7726
+     Fond #fafafa · Bordures #d9d9d9 · Encre #1a1b2d · Typo Poppins          */
+  :root {
+    --club: #4bbedb;
+    --club-dark: #3597b5;
+    --club-subtle: #dbf2f8;
+    --activites: #ff7726;
+    --sorties: #6dc746;
+    --sorties-dark: #57a835;
+    --txt: #1a1b2d;
+    --txt-2: #959595;
+    --bg: #fafafa;
+    --bg-2: #f5f5f5;
+    --line: #d9d9d9;
+    --danger: #fc0404;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(26, 27, 45, .07);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', -apple-system, 'Segoe UI', helvetica, arial, sans-serif;
+    color: var(--txt);
+    background: var(--bg);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  h1, h2, h3, h4 { font-weight: 600; }
+  .btn, nav, b { font-weight: 500; }
+  a { color: var(--club); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- bandeau démo ---------- */
+  .demo-banner {
+    background: #2b2b2b; color: #fff; font-size: 13px;
+    padding: 6px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .demo-banner b { color: #ebc908; }
+  .demo-banner label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .demo-banner .version-nav { margin-left: auto; }
+
+  /* ---------- header / nav (façon ALPI : bandeau + barre blanche arrondie) ---------- */
+  header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); padding-bottom: 4px; }
+  .topstrip {
+    max-width: 1120px; margin: 0 auto; padding: 10px 20px 6px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12.5px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .topstrip .bell { margin-left: auto; font-size: 16px; cursor: pointer; }
+  .version-nav { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: normal; }
+  .vnav-btn {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 500;
+    color: var(--club-dark); background: var(--club-subtle); border-radius: 20px;
+    padding: 4px 12px; text-decoration: none; white-space: nowrap;
+  }
+  .vnav-btn:hover { background: #cbe9f2; text-decoration: none; }
+  .vnav-select {
+    font-family: inherit; font-size: 12.5px; font-weight: 500; color: var(--txt);
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 4px 28px 4px 12px; cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%233597b5' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center;
+  }
+  .vnav-select:hover { border-color: var(--club); }
+  .header-inner {
+    max-width: 1080px; margin: 0 auto; padding: 8px 18px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 8px; font-weight: 700; font-size: 12px;
+    background: linear-gradient(135deg, var(--club), var(--club-dark));
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .logo-name { line-height: 1.2; }
+  .logo-name b { display: block; font-size: 14.5px; font-weight: 600; color: var(--txt); }
+  .logo-name span { font-size: 11px; color: var(--txt-2); }
+  nav.main { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  nav.main a {
+    padding: 8px 13px; color: var(--txt); font-size: 14px; border-radius: 8px;
+    text-decoration: none;
+  }
+  nav.main a:hover { color: var(--club-dark); background: var(--club-subtle); }
+  nav.main a.active { color: var(--club-dark); background: var(--club-subtle); font-weight: 500; }
+  .btn-membre {
+    background: var(--club); color: #fff !important; border-radius: 8px;
+    padding: 8px 14px !important;
+  }
+  .btn-membre:hover { background: var(--club-dark) !important; }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 60px; }
+  .card {
+    background: #fff; border: none; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px;
+  }
+  .btn {
+    display: inline-block; border: none; cursor: pointer; border-radius: 8px;
+    padding: 10px 18px; font-size: 14.5px; text-decoration: none !important;
+  }
+  .btn-primary { background: var(--club); color: #fff; }
+  .btn-primary:hover { background: var(--club-dark); }
+  .btn-cta { background: var(--activites); color: #fff; }
+  .btn-cta:hover { filter: brightness(.94); }
+  .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--txt); }
+  .btn-ghost:hover { border-color: var(--club); color: var(--club-dark); }
+  .badge {
+    display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 20px;
+    background: var(--club-subtle); color: var(--club-dark);
+  }
+  .muted { color: var(--txt-2); font-size: 13px; }
+  .pill {
+    display: inline-block; font-size: 12.5px; font-weight: 500; padding: 2px 11px;
+    border-radius: 20px; border: 1px solid var(--line); color: var(--txt-2); background: #fff;
+  }
+  .pill.green { color: var(--sorties); border-color: var(--sorties); }
+  .pill.orange { color: var(--activites); border-color: var(--activites); }
+  .stats {
+    display: flex; justify-content: center; text-align: center; gap: 0;
+    margin: 34px 0 10px; flex-wrap: wrap;
+  }
+  .stats > div { padding: 6px 44px; }
+  .stats > div + div { border-left: 1px solid var(--line); }
+  .stats b { display: block; font-size: 28px; font-weight: 600; }
+  .stats span { font-size: 14px; color: var(--txt); }
+
+  /* ---------- callouts « point démo » ---------- */
+  .demo-note {
+    border-left: 4px solid #ebc908; background: #fffbe6; font-size: 13.5px;
+    padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin: 14px 0;
+  }
+  .demo-note b:first-child { color: #8a7500; }
+  body.hide-notes .demo-note { display: none; }
+
+  /* ---------- home ---------- */
+  .hero {
+    border-radius: var(--radius); padding: 44px 38px; margin-bottom: 10px;
+    background: linear-gradient(120deg, var(--club-subtle), #f0feff 60%, #fff);
+    box-shadow: var(--shadow);
+  }
+  .hero h1 { font-size: 31px; margin-bottom: 8px; line-height: 1.25; }
+  .hero p { font-size: 16px; max-width: 600px; margin-bottom: 22px; color: #4a4b5e; }
+  .grid { display: grid; gap: 18px; }
+  .grid.cols-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin: 32px 0 16px; }
+  .section-head h2 { font-size: 21px; }
+  .section-head a { font-size: 14px; margin-left: auto; color: var(--txt); font-weight: 500; }
+  .section-head a:hover { color: var(--club-dark); }
+
+  /* ---------- cartes sortie (façon ALPI : photo + pastilles) ---------- */
+  .sortie-card { cursor: pointer; transition: transform .12s, box-shadow .15s; position: relative; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .sortie-card:hover { box-shadow: 0 6px 22px rgba(26,27,45,.14); transform: translateY(-2px); }
+  .sortie-card .photo { height: 150px; position: relative; }
+  .sortie-card .st-pill {
+    position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 500;
+    padding: 3px 13px; border-radius: 20px; color: #fff;
+    background: rgba(255,255,255,.3); backdrop-filter: blur(5px);
+  }
+  .sortie-card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .sortie-card .date { color: var(--txt-2); font-size: 12.5px; }
+  .sortie-card .act-line { font-size: 13.5px; }
+  .sortie-card h3 { font-size: 16px; line-height: 1.35; }
+  .sortie-card .enc-line { font-size: 12px; color: var(--txt-2); text-transform: uppercase; letter-spacing: .03em; }
+  .sortie-card .insc-line { font-size: 13.5px; margin-top: 4px; }
+  .sortie-card .insc-line b { font-weight: 500; }
+  .pill-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: auto; padding-top: 10px; }
+  .act-tag { font-size: 12px; font-weight: 500; padding: 2px 11px; border-radius: 20px; color: #fff; background: var(--club); }
+  .meta-row { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--txt-2); }
+  .jauge { height: 7px; background: var(--bg-2); border-radius: 5px; overflow: hidden; margin-top: 3px; }
+  .jauge > i { display: block; height: 100%; background: var(--sorties); }
+  .jauge.full > i { background: var(--activites); }
+  .places-line { display: flex; justify-content: space-between; font-size: 12.5px; }
+  .places-line b { font-weight: 500; }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.35); backdrop-filter: blur(5px); border: none;
+    font-size: 16px; cursor: pointer; color: #fff; line-height: 1;
+  }
+  .fav-btn.on { color: #ffb020; background: rgba(255,255,255,.75); }
+
+  /* ---------- filtres ---------- */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; border-radius: 20px;
+    padding: 6px 15px; font-size: 13.5px; cursor: pointer; color: var(--txt); font-family: inherit;
+  }
+  .chip:hover { border-color: var(--club); }
+  .chip.on { background: var(--club-subtle); border-color: var(--club); color: var(--club-dark); font-weight: 500; }
+  .chip.lvl.on { background: #f0fae9; border-color: var(--sorties); color: var(--sorties-dark); }
+  .view-toggle { margin-left: auto; display: flex; gap: 0; }
+  .view-toggle .btn { border-radius: 0; padding: 7px 14px; font-size: 13.5px; }
+  .view-toggle .btn:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .view-toggle .btn:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .view-toggle .btn.on { background: var(--club-subtle); color: var(--club-dark); border-color: var(--club); font-weight: 500; }
+
+  /* ---------- calendrier ---------- */
+  .cal-head { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+  .cal-head h3 { font-size: 18px; text-transform: capitalize; min-width: 180px; text-align: center; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal .dow { font-size: 11.5px; text-transform: uppercase; color: #999; text-align: center; padding: 4px 0; }
+  .cal .day { background: #fff; border: 1px solid #ececec; border-radius: 8px; min-height: 74px; padding: 4px; font-size: 12px; box-shadow: 0 1px 3px rgba(26,27,45,.04); }
+  .cal .day.off { background: transparent; border-color: transparent; }
+  .cal .day .n { color: #aaa; font-size: 11px; }
+  .cal .evt {
+    display: block; background: var(--sorties); color: #fff; border-radius: 3px;
+    padding: 2px 5px; margin-top: 3px; font-size: 11px; cursor: pointer;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cal .evt.full { background: #bbb; }
+
+  /* ---------- détail sortie ---------- */
+  .breadcrumb { font-size: 13px; margin-bottom: 14px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+  @media (max-width: 800px) { .detail-grid { grid-template-columns: 1fr; } }
+  .detail-hero {
+    border-radius: var(--radius); color: #fff; padding: 40px 28px; margin-bottom: 18px;
+    box-shadow: var(--shadow); text-shadow: 0 1px 3px rgba(26,27,45,.35);
+    background: linear-gradient(115deg, rgba(26,27,45,.55), rgba(75,190,219,.45)),
+      linear-gradient(160deg, #8fa5b5 0%, #c8d6dd 55%, #eef4f6 100%);
+  }
+  .detail-hero h1 { font-size: 27px; }
+  .fact-list { list-style: none; }
+  .fact-list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--bg); font-size: 14px; }
+  .fact-list li b { font-weight: normal; color: #999; }
+  .encadrant { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--club);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* ---------- modal inscription ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal { background: #fff; border-radius: var(--radius); max-width: 480px; width: 100%; padding: 26px; }
+  .modal h2 { margin-bottom: 12px; font-size: 20px; }
+  .modal .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  .success-icon {
+    width: 54px; height: 54px; border-radius: 50%; background: var(--sorties); color: #fff;
+    font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+  }
+
+  /* ---------- activités ---------- */
+  .act-card { cursor: pointer; transition: box-shadow .15s; padding: 0; overflow: hidden; }
+  .act-card:hover { box-shadow: 0 3px 14px rgba(0,0,0,.12); }
+  .act-card .band { height: 8px; }
+  .act-card .inner { padding: 16px 18px; }
+  .act-card h3 { margin-bottom: 6px; }
+
+  /* ---------- adhésion ---------- */
+  .price-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin: 16px 0; }
+  .price-card { text-align: center; }
+  .price-card .amount { font-size: 30px; color: var(--club-dark); font-family: 'din-medium', helvetica, sans-serif; }
+  .price-card .amount small { font-size: 14px; color: #999; }
+  .price-card ul { list-style: none; font-size: 13px; color: #888; margin-top: 8px; }
+  .steps { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .step { flex: 1; min-width: 210px; }
+  .step .num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--club); color: #fff;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+  }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 13px; color: #888; margin-bottom: 3px; }
+  .form-row input, .form-row select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius);
+    font: inherit; color: var(--txt);
+  }
+
+  /* ---------- le club / contact ---------- */
+  .map {
+    height: 170px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #fff; margin-top: 12px;
+    background: linear-gradient(rgba(51,184,210,.35), rgba(160,195,24,.35)),
+      repeating-linear-gradient(90deg, #cfd8ce 0 40px, #c2ccc1 40px 80px),
+      repeating-linear-gradient(0deg, #cfd8ce 0 40px, #becabe 40px 80px);
+  }
+  .map b { background: rgba(88,77,75,.85); padding: 6px 14px; border-radius: 20px; }
+  .bureau-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .bureau-grid .card { display: flex; gap: 10px; align-items: center; padding: 12px; }
+
+  /* ---------- espace membre ---------- */
+  .member-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .member-head .avatar { width: 54px; height: 54px; font-size: 20px; }
+  .doc-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .doc-card:hover { border-color: var(--club); }
+  .doc-card .ico { font-size: 26px; }
+  .pref-list { list-style: none; }
+  .pref-list li { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--bg); font-size: 14px; }
+
+  /* ---------- back-office & outils ---------- */
+  table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.list th { text-align: left; font-size: 12px; text-transform: uppercase; color: #999; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  table.list td { padding: 9px 10px; border-bottom: 1px solid var(--bg); }
+  table.list tr:hover td { background: #fafafa; }
+  .st { font-size: 12px; font-weight: 500; padding: 2px 11px; border-radius: 20px; border: 1px solid; background: #fff; }
+  .st.pub { color: var(--sorties); border-color: var(--sorties); }
+  .st.full { color: var(--activites); border-color: var(--activites); }
+  .st.draft { color: var(--txt-2); border-color: var(--line); }
+  .st.cancel { color: var(--danger); border-color: var(--danger); }
+  .st.wait { color: #cf9f06; border-color: #e8b708; }
+  .st.ok { color: var(--sorties); border-color: var(--sorties); }
+  .warn-note {
+    border-left: 4px solid var(--danger); background: #fdf0ef; font-size: 13.5px;
+    padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin: 14px 0;
+  }
+  .tool-icon { font-size: 30px; }
+  .obso { color: var(--danger); font-weight: bold; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
+  .calc-out { background: var(--bg); border-radius: var(--radius); padding: 14px 18px; display: flex; gap: 30px; flex-wrap: wrap; margin-top: 8px; }
+  .calc-out b { font-size: 22px; color: var(--sorties-dark); display: block; }
+
+  /* ---------- actus / récits / annuaire / admin ---------- */
+  .search-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; align-items: center; }
+  .search-row input {
+    flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--line);
+    border-radius: 8px; font: inherit; color: var(--txt); background: #fff;
+  }
+  .actu-card { cursor: pointer; transition: box-shadow .15s; }
+  .actu-card:hover { box-shadow: 0 6px 22px rgba(26,27,45,.14); }
+  .article { max-width: 760px; margin: 0 auto; }
+  .article .photo-band { height: 220px; border-radius: var(--radius); margin: 14px 0 18px; }
+  .article p { margin-bottom: 12px; }
+  .enc-card { display: flex; gap: 14px; align-items: flex-start; }
+  .enc-card .avatar { flex-shrink: 0; }
+  .brevet { display: inline-block; font-size: 11.5px; background: var(--bg-2); border-radius: 6px; padding: 2px 8px; margin: 2px 4px 0 0; color: #6a6b7d; }
+  .partner-logo {
+    width: 54px; height: 54px; border-radius: 10px; background: var(--bg-2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+  }
+  .login-wrap { max-width: 420px; margin: 40px auto; }
+  .tile-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin-bottom: 8px; }
+  .tile { text-align: center; padding: 20px 12px; }
+  .tile b { display: block; font-size: 27px; font-weight: 600; }
+  .tile span { font-size: 13px; color: var(--txt-2); }
+  .tile .trend { font-size: 12px; color: var(--sorties); display: block; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 46px; gap: 10px; align-items: center; font-size: 13px; margin: 7px 0; }
+  .bar { height: 10px; background: var(--bg-2); border-radius: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 6px; }
+
+  /* ---------- pages stub ---------- */
+  .stub { text-align: center; padding: 70px 20px; }
+  .stub h1 { margin-bottom: 10px; }
+
+  footer.site {
+    background: var(--txt); color: #cfc9c8; margin-top: 40px;
+    font-size: 13.5px;
+  }
+  .footer-inner { max-width: 1080px; margin: 0 auto; padding: 28px 16px; display: flex; gap: 40px; flex-wrap: wrap; }
+  footer.site a { color: #fff; }
+  footer.site h4 { color: #fff; margin-bottom: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <span>🧪 <b>Maquette cliquable</b> — nouveau site CAF Pays de Gex · données fictives · aucun bouton n'a d'effet réel</span>
+  <div id="version-nav" class="version-nav" hidden></div>
+  <label><input type="checkbox" id="toggle-notes" checked> Afficher les points démo</label>
+</div>
+
+<header class="site">
+  <div class="topstrip">
+    <span>⛰ Club Alpin Français Pays de Gex</span>
+    <span class="bell" title="Notifications" onclick="alerteDemo()">🔔</span>
+  </div>
+  <div class="header-inner">
+    <div class="logo" onclick="go('#/')">
+      <div class="logo-mark">CAF</div>
+      <div class="logo-name"><b>Club Alpin Français</b><span>Pays de Gex</span></div>
+    </div>
+    <nav class="main" id="mainnav">
+      <a href="#/" data-route="home">Accueil</a>
+      <a href="#/sorties" data-route="sorties">Sorties</a>
+      <a href="#/activites" data-route="activites">Activités</a>
+      <a href="#/actus" data-route="actus">Actus</a>
+      <a href="#/adhesion" data-route="adhesion">Adhérer</a>
+      <a href="#/club" data-route="club">Le club</a>
+      <a href="#/membre" class="btn-membre" data-route="membre">👤 Espace membre</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>CAF Pays de Gex</h4>
+      135 rue de Genève, 01170 Gex<br>
+      <a href="#/club">capdg@ffcam.fr</a> · 04 50 00 00 00<br>
+      Permanence : jeudi 20h–21h
+    </div>
+    <div>
+      <h4>Liens fédéraux</h4>
+      <a href="#" onclick="return pont()">Ma licence (FFCAM)</a><br>
+      <a href="#" onclick="return pont()">Mon assurance (FFCAM)</a><br>
+      <a href="#" onclick="return pont()">ffcam.fr</a>
+    </div>
+    <div>
+      <h4>Le club en ligne</h4>
+      <a href="#/actus">Actus</a> · <a href="#/recits">Récits</a> · <a href="#/encadrants">Encadrants</a><br>
+      <a href="#/partenaires">Partenaires</a> · <a href="#/outils">Outils du club</a><br>
+      <a href="#/connexion">Connexion</a> · <a href="#/admin">Admin (démo)</a>
+    </div>
+    <div>
+      <h4>Suivre le club</h4>
+      <a href="#" onclick="return pont()">Facebook</a> · <a href="#" onclick="return pont()">Instagram</a><br>
+      <a href="#" onclick="return newsletterDemo()">Newsletter</a>
+    </div>
+  </div>
+</footer>
+
+<div id="modal-root"></div>
+
+<!-- Rempli par publish-maquette.mjs dans chaque version publiée ; vide en aperçu local -->
+<script src="manifest.js"></script>
+<script>
+/* =================== données fictives =================== */
+const ACTIVITIES = {
+  alpinisme:  { label: 'Alpinisme',      color: '#584d4b' },
+  escalade:   { label: 'Escalade',       color: '#f96d28' },
+  randonnee:  { label: 'Randonnée',      color: '#a0c318' },
+  trail:      { label: 'Trail',          color: '#33b8d2' },
+  vtt:        { label: 'VTT',            color: '#8a5a2b' },
+  canyon:     { label: 'Canyon',         color: '#2478b5' },
+  skirando:   { label: 'Ski de rando',   color: '#7a5ea8' },
+};
+const LEVELS = ['Débutant', 'Intermédiaire', 'Confirmé'];
+
+const OUTINGS = [
+  { id: 1,  title: 'Traversée du Reculet par Thoiry',        act: 'randonnee', date: '2026-07-12', lvl: 'Débutant',      enc: 'Claire V.', taken: 6,  cap: 12, dplus: 950,  depart: 'Parking de Thoiry-dessus, 8h00', desc: "Grande classique du Jura gessien : montée par le sentier du Tirage, sommet du Reculet (1 719 m) et sa croix, retour par la combe. Vue panoramique sur le Léman et le Mont-Blanc par temps clair." },
+  { id: 2,  title: 'Escalade au rocher de Léaz',              act: 'escalade',  date: '2026-07-15', lvl: 'Intermédiaire', enc: 'Marc D.',   taken: 8,  cap: 8,  dplus: 0,    depart: 'Covoiturage Gex, 17h30',        desc: "Séance en falaise-école, voies 4c à 6a. Matériel collectif fourni par le club, prévoir baudrier et chaussons." },
+  { id: 3,  title: 'Crêt de la Neige au lever du soleil',     act: 'trail',     date: '2026-07-19', lvl: 'Confirmé',      enc: 'Sophie L.', taken: 4,  cap: 10, dplus: 1200, depart: 'Col de la Faucille, 4h45',      desc: "Départ nocturne à la frontale, sommet du plus haut point du Jura (1 720 m) pour le lever du soleil sur les Alpes. Allure soutenue, 22 km." },
+  { id: 4,  title: 'Initiation alpinisme — Dôme des Petites Rousses', act: 'alpinisme', date: '2026-07-25', lvl: 'Débutant', enc: 'Jean-Paul R.', taken: 5, cap: 6, dplus: 800, depart: 'Gex, covoiturage 5h30', desc: "Week-end d'initiation : école de glace, encordement, progression sur glacier facile. Nuit en refuge (réservation par le club)." },
+  { id: 5,  title: 'Canyon du Groin',                          act: 'canyon',    date: '2026-08-02', lvl: 'Intermédiaire', enc: 'Nadia B.',  taken: 3,  cap: 8,  dplus: 0,    depart: 'Covoiturage Gex, 8h00',         desc: "Descente ludique dans le Valromey : toboggans, sauts (évitables) et deux rappels de 8 m. Combinaisons prêtées par le club." },
+  { id: 6,  title: 'Tour du Colomby de Gex en VTT',            act: 'vtt',       date: '2026-08-09', lvl: 'Intermédiaire', enc: 'Hervé T.',  taken: 7,  cap: 10, dplus: 850,  depart: 'Gex, place du marché, 8h30',    desc: "Boucle sur les crêtes par les chalets d'alpage, single-tracks roulants, casse-croûte au chalet du Colomby." },
+  { id: 7,  title: 'Arête des Cosmiques (Mont-Blanc)',         act: 'alpinisme', date: '2026-08-16', lvl: 'Confirmé',      enc: 'Jean-Paul R.', taken: 4, cap: 4, dplus: 300, depart: 'Chamonix, téléphérique 7h00', desc: "Course d'arête mythique en mixte (AD). Réservé aux membres autonomes en crampons, encordés. Sortie inter-clubs avec le CAF Annemasse." , interclub: true },
+  { id: 8,  title: 'Grimpe en famille au Pain de Sucre',       act: 'escalade',  date: '2026-08-23', lvl: 'Débutant',      enc: 'Marc D.',   taken: 5,  cap: 14, dplus: 0,    depart: 'Parking du Pailly, 9h30',       desc: "Journée conviviale ouverte aux enfants dès 8 ans accompagnés. Moulinettes faciles, initiation aux nœuds, goûter partagé." },
+  { id: 9,  title: 'Randonnée des crêtes — La Dôle',           act: 'randonnee', date: '2026-09-06', lvl: 'Débutant',      enc: 'Claire V.', taken: 2,  cap: 15, dplus: 700,  depart: 'Col de la Givrine, 8h45',       desc: "Montée à la Dôle (1 677 m) côté suisse, boucle par les pâturages du Vuarne. Passeport ou carte d'identité obligatoire." },
+  { id: 10, title: 'Week-end escalade grandes voies — Presles', act: 'escalade', date: '2026-09-12', lvl: 'Confirmé',      enc: 'Sophie L.', taken: 6,  cap: 6,  dplus: 0,    depart: 'Gex, vendredi 17h00',           desc: "Deux jours dans le Vercors, voies de 200 à 300 m équipées. Autonomie en relais et rappel exigée. Bivouac au camping de Choranche." },
+  { id: 11, title: 'Trail des Monts Jura — reconnaissance',     act: 'trail',     date: '2026-09-20', lvl: 'Intermédiaire', enc: 'Sophie L.', taken: 9,  cap: 12, dplus: 900,  depart: 'Lélex, télécabine 8h15',        desc: "Reconnaissance du parcours 25 km de la course d'octobre, allure modérée avec pauses ravito." },
+  { id: 12, title: 'Rando automnale — Crêt de Chalam',          act: 'randonnee', date: '2026-10-04', lvl: 'Intermédiaire', enc: 'Hervé T.',  taken: 1,  cap: 12, dplus: 800,  depart: 'La Pesse, 8h30',                desc: "Boucle dans le Haut-Jura aux couleurs d'automne, sommet du Chalam (1 545 m), repli possible en cas de météo douteuse." },
+];
+
+/* =================== état & routing =================== */
+/* pré-rempli pour la démo : Camille est inscrite au trail du 20/09 et suit deux sorties */
+const state = { fav: new Set([3, 12]), inscrit: new Set([11]) };
+
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '') || '';
+  const [path, qs] = h.split('?');
+  return { path: path.replace(/\/$/, ''), q: new URLSearchParams(qs || '') };
+}
+function go(hash) { location.hash = hash; }
+function pont() {
+  openModal(`<h2>🌉 Pont fédéral</h2>
+    <p>Ce lien ouvrirait le site fédéral FFCAM (licence, assurance…). Ces documents restent émis par la fédération — le nouveau site y renvoie proprement au lieu de les réimplémenter.</p>
+    <div class="actions"><button class="btn btn-primary" onclick="closeModal()">Compris</button></div>`);
+  return false;
+}
+
+/* =================== rendu commun =================== */
+const app = document.getElementById('app');
+
+function fmtDate(iso, opts) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', opts || { weekday: 'short', day: 'numeric', month: 'long' });
+}
+function actTag(o) {
+  const a = ACTIVITIES[o.act];
+  return `<span class="act-tag" style="background:${a.color}">${a.label}</span>`;
+}
+function jauge(o) {
+  const left = o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0);
+  const pct = Math.min(100, Math.round(((o.cap - left) / o.cap) * 100));
+  const full = left <= 0;
+  return `
+    <div class="places-line">
+      <span>${full ? '<b style="color:var(--danger)">Complet</b>' : `<b style="color:var(--sorties-dark)">${left} place${left > 1 ? 's' : ''}</b> sur ${o.cap}`}</span>
+      <span class="muted">${o.taken + (state.inscrit.has(o.id) ? 1 : 0)} inscrit·es</span>
+    </div>
+    <div class="jauge ${full ? 'full' : ''}"><i style="width:${pct}%"></i></div>`;
+}
+function photoBg(act) {
+  const c = ACTIVITIES[act].color;
+  return `linear-gradient(150deg, ${c}66, ${c}22 55%, transparent),
+    linear-gradient(105deg, transparent 46%, rgba(70,90,110,.35) 46.5%, transparent 68%),
+    linear-gradient(160deg, #7d97ab 0%, #b9cdd8 55%, #e9f1f5 100%)`;
+}
+function sortieCard(o) {
+  const left = o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0);
+  const full = left <= 0;
+  const n = o.taken + (state.inscrit.has(o.id) ? 1 : 0);
+  return `
+  <div class="card sortie-card" onclick="go('#/sortie/${o.id}')">
+    <div class="photo" style="background:${photoBg(o.act)}">
+      <span class="st-pill">Publiée</span>
+      <button class="fav-btn ${state.fav.has(o.id) ? 'on' : ''}" title="Suivre cette sortie"
+        onclick="event.stopPropagation();toggleFav(${o.id})">${state.fav.has(o.id) ? '★' : '☆'}</button>
+    </div>
+    <div class="body">
+      <span class="date">${fmtDate(o.date, { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+      <span class="act-line">${ACTIVITIES[o.act].label}${o.interclub ? ' <span class="badge">inter-clubs</span>' : ''}</span>
+      <h3>${o.title}</h3>
+      <span class="enc-line">${o.enc}</span>
+      <div class="insc-line">Inscriptions : ${full ? '<b style="color:var(--activites)">Liste d’attente</b>' : '<b style="color:var(--sorties)">Ouvertes</b>'}</div>
+      <div class="pill-row">
+        <span class="pill">${o.dplus ? `⛰ ${o.dplus} m D+` : `📶 ${o.lvl}`}</span>
+        <span class="pill ${full ? 'orange' : 'green'}">👥 ${n} / ${o.cap}</span>
+      </div>
+    </div>
+  </div>`;
+}
+function toggleFav(id) {
+  state.fav.has(id) ? state.fav.delete(id) : state.fav.add(id);
+  render();
+}
+
+/* =================== pages =================== */
+function pageHome() {
+  const next = OUTINGS.filter(o => !o.cancelled && o.taken < o.cap).slice(0, 3);
+  const aVenir = OUTINGS.filter(o => !o.cancelled).length;
+  const duMois = OUTINGS.filter(o => !o.cancelled && o.date.startsWith('2026-07')).length;
+  return `
+  <div class="hero">
+    <h1>La montagne, ensemble,<br>depuis le Pays de Gex</h1>
+    <p>Alpinisme, escalade, rando, ski, trail, VTT, canyon… 700 membres partagent la montagne toute l'année, encadrés par des bénévoles formés.</p>
+    <a class="btn btn-cta" href="#/adhesion">Rejoindre le club</a>
+    <a class="btn btn-ghost" href="#/sorties" style="margin-left:8px">Voir les sorties</a>
+  </div>
+
+  <div class="stats">
+    <div><b>${aVenir}</b><span>Sorties à venir</span></div>
+    <div><b>${duMois}</b><span>Sorties dans le mois</span></div>
+    <div><b>7</b><span>Activités encadrées</span></div>
+    <div><b>700</b><span>Membres</span></div>
+  </div>
+
+  <div class="demo-note"><b>Point démo :</b> aujourd'hui, la home fédérale renvoie vers un site externe pour l'agenda (sorties.ffcam.fr) et les tarifs sont dans un PDF. Ici, tout est intégré : sorties à la une ci-dessous, adhésion lisible en 2 clics.</div>
+
+  <div class="section-head"><h2>Les prochaines sorties du club</h2><a href="#/sorties">Voir tout ›</a></div>
+  <div class="grid cols-3">${next.map(sortieCard).join('')}</div>
+
+  <div class="section-head"><h2>Actualités</h2><a href="#/actus">Voir tout ›</a></div>
+  <div class="grid cols-3">${ACTUS.slice(0, 3).map(a => `
+    <div class="card actu-card" onclick="go('#/actu/${a.id}')">
+      <span class="muted">${fmtDate(a.date, { day: 'numeric', month: 'long', year: 'numeric' })} · ${a.cat}</span>
+      <h3 style="margin:6px 0 4px">${a.title}</h3><p class="muted">${a.excerpt}</p>
+    </div>`).join('')}
+  </div>`;
+}
+
+function pageSorties(q) {
+  const selActs = (q.get('act') || '').split(',').filter(Boolean);
+  const selLvls = (q.get('lvl') || '').split(',').filter(Boolean);
+  const dispo = q.get('dispo') === '1';
+  const view = q.get('vue') || 'liste';
+  const month = q.get('mois') || '2026-07';
+
+  let list = OUTINGS.filter(o => !o.cancelled);
+  if (selActs.length) list = list.filter(o => selActs.includes(o.act));
+  if (selLvls.length) list = list.filter(o => selLvls.includes(o.lvl));
+  if (dispo) list = list.filter(o => o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0) > 0);
+
+  const mkURL = (patch) => {
+    const p = new URLSearchParams(q);
+    Object.entries(patch).forEach(([k, v]) => v ? p.set(k, v) : p.delete(k));
+    const s = p.toString();
+    return '#/sorties' + (s ? '?' + s : '');
+  };
+  const toggleIn = (arr, v) => { const s = new Set(arr); s.has(v) ? s.delete(v) : s.add(v); return [...s].join(','); };
+
+  const chips = Object.entries(ACTIVITIES).map(([k, a]) =>
+    `<button class="chip ${selActs.includes(k) ? 'on' : ''}" onclick="go('${mkURL({ act: toggleIn(selActs, k) })}')">${a.label}</button>`).join('');
+  const lvlChips = LEVELS.map(l =>
+    `<button class="chip lvl ${selLvls.includes(l) ? 'on' : ''}" onclick="go('${mkURL({ lvl: toggleIn(selLvls, l) })}')">${l}</button>`).join('');
+
+  let body;
+  if (view === 'cal') {
+    body = calendar(month, list, mkURL);
+  } else {
+    body = list.length
+      ? `<div class="grid cols-3">${list.map(sortieCard).join('')}</div>`
+      : `<div class="card" style="text-align:center;padding:40px"><p>Aucune sortie ne correspond à ces filtres.</p>
+         <p style="margin-top:10px"><button class="btn btn-primary" onclick="alerteDemo()">🔔 M'alerter si une sortie correspondante est publiée</button></p></div>`;
+  }
+
+  return `
+  <h1 style="margin-bottom:4px">Agenda des sorties</h1>
+  <p class="muted">Programme du club — inscription en ligne pour les membres.</p>
+
+  <div class="demo-note"><b>Point démo :</b> les filtres se <b>cumulent</b> (ex. Escalade + Randonnée + Débutant) et sont <b>mémorisés dans l'URL</b> — filtrez, ouvrez une sortie, revenez en arrière : le filtre est conservé. Basculez aussi en <b>vue calendrier</b>. Rien de tout cela n'existe sur le site actuel.</div>
+
+  <div class="filters">${chips}<span style="border-left:1px solid var(--line);height:22px"></span>${lvlChips}
+    <button class="chip ${dispo ? 'on' : ''}" onclick="go('${mkURL({ dispo: dispo ? '' : '1' })}')">Places dispo</button>
+    <div class="view-toggle">
+      <button class="btn btn-ghost ${view !== 'cal' ? 'on' : ''}" onclick="go('${mkURL({ vue: '' })}')">☰ Liste</button>
+      <button class="btn btn-ghost ${view === 'cal' ? 'on' : ''}" onclick="go('${mkURL({ vue: 'cal' })}')">▦ Calendrier</button>
+    </div>
+  </div>
+  ${body}
+  <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <span>🔔 <b>Nouvelles sorties :</b> recevez une alerte quand une sortie est publiée dans vos activités.</span>
+    <button class="btn btn-primary" onclick="alerteDemo()">Créer une alerte</button>
+  </div>`;
+}
+
+function calendar(month, list, mkURL) {
+  const [y, m] = month.split('-').map(Number);
+  const first = new Date(y, m - 1, 1);
+  const nbDays = new Date(y, m, 0).getDate();
+  const startDow = (first.getDay() + 6) % 7; // lundi = 0
+  const label = first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const prev = new Date(y, m - 2, 1), next = new Date(y, m, 1);
+  const pad = n => String(n).padStart(2, '0');
+  const mm = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+
+  let cells = '<div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div><div class="dow">Jeu</div><div class="dow">Ven</div><div class="dow">Sam</div><div class="dow">Dim</div>';
+  for (let i = 0; i < startDow; i++) cells += '<div class="day off"></div>';
+  for (let d = 1; d <= nbDays; d++) {
+    const iso = `${y}-${pad(m)}-${pad(d)}`;
+    const evts = list.filter(o => o.date === iso).map(o => {
+      const full = o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0) <= 0;
+      return `<span class="evt ${full ? 'full' : ''}" style="${full ? '' : 'background:' + ACTIVITIES[o.act].color}" onclick="go('#/sortie/${o.id}')" title="${o.title}">${o.title}</span>`;
+    }).join('');
+    cells += `<div class="day"><span class="n">${d}</span>${evts}</div>`;
+  }
+  return `
+  <div class="cal-head">
+    <button class="btn btn-ghost" onclick="go('${mkURL({ mois: mm(prev) })}')">←</button>
+    <h3>${label}</h3>
+    <button class="btn btn-ghost" onclick="go('${mkURL({ mois: mm(next) })}')">→</button>
+  </div>
+  <div class="cal">${cells}</div>`;
+}
+
+function pageSortie(id) {
+  const o = OUTINGS.find(x => x.id === Number(id));
+  if (!o) return `<div class="stub"><h1>Sortie introuvable</h1></div>`;
+  const a = ACTIVITIES[o.act];
+  const left = o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0);
+  const inscrit = state.inscrit.has(o.id);
+
+  let cta;
+  if (inscrit) {
+    cta = `<p style="color:var(--sorties-dark)"><b>✓ Vous êtes inscrit·e.</b></p>
+      <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="desinscrire(${o.id})">Me désinscrire</button>`;
+  } else if (left <= 0) {
+    cta = `<p style="color:var(--danger)"><b>Sortie complète.</b></p>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="alerteDemo()">🔔 M'alerter si une place se libère</button>`;
+  } else {
+    cta = `<button class="btn btn-cta" style="width:100%" onclick="inscription(${o.id})">S'inscrire à cette sortie</button>
+      <p class="muted" style="margin-top:8px">Votre place n'est décomptée qu'après confirmation explicite — pas de pré-inscription accidentelle.</p>`;
+  }
+
+  return `
+  <div class="breadcrumb"><a href="#/sorties">← Retour à l'agenda (filtres conservés)</a></div>
+  <div class="detail-hero">
+    ${actTag(o)} ${o.interclub ? '<span class="badge" style="background:#fff">🌉 sortie inter-clubs (ALPI)</span>' : ''}
+    <h1 style="margin-top:8px">${o.title}</h1>
+    <p>${fmtDate(o.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  </div>
+  ${o.interclub ? `<div class="demo-note"><b>Point démo :</b> cette sortie est co-organisée avec un autre club — elle vit dans la base fédérale ALPI et est <b>affichée ici via l'API publique</b> (décision ADR 0002 : pont, pas de synchro). L'inscription renverrait vers sorties.ffcam.fr.</div>` : ''}
+  <div class="detail-grid">
+    <div class="card">
+      <h2 style="margin-bottom:10px">Description</h2>
+      <p>${o.desc}</p>
+      <div class="encadrant">
+        <div class="avatar">${o.enc.split(' ').map(w => w[0]).join('')}</div>
+        <div><b>${o.enc}</b><br><span class="muted">Encadrant·e bénévole — ${a.label}</span></div>
+      </div>
+      <div class="demo-note"><b>Point démo :</b> covoiturage intégré (à venir, incrément 3) : localisation approximative des inscrits + estimation des frais partagés.</div>
+    </div>
+    <div>
+      <div class="card">
+        <ul class="fact-list">
+          <li><b>Date</b> <span>${fmtDate(o.date)}</span></li>
+          <li><b>Niveau</b> <span>${o.lvl}</span></li>
+          ${o.dplus ? `<li><b>Dénivelé</b> <span>${o.dplus} m D+</span></li>` : ''}
+          <li><b>Rendez-vous</b> <span style="text-align:right">${o.depart}</span></li>
+        </ul>
+        <div style="margin:14px 0">${jauge(o)}</div>
+        ${cta}
+        <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="toggleFav(${o.id})">${state.fav.has(o.id) ? '★ Sortie suivie' : '☆ Suivre cette sortie'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- inscription : confirmation explicite ---------- */
+function inscription(id) {
+  const o = OUTINGS.find(x => x.id === id);
+  openModal(`
+    <h2>Inscription — ${o.title}</h2>
+    <p>${fmtDate(o.date, { weekday: 'long', day: 'numeric', month: 'long' })} · encadrée par ${o.enc}</p>
+    <ul style="margin:12px 0 0 18px;font-size:14px">
+      <li>Licence 2026 valide ✓ <span class="muted">(vérifiée automatiquement)</span></li>
+      <li>Niveau requis : ${o.lvl}</li>
+      <li>Rendez-vous : ${o.depart}</li>
+    </ul>
+    <div class="demo-note"><b>Point démo :</b> sur ALPI aujourd'hui, arriver sur cette page décompte déjà votre place. Ici, rien n'est réservé tant que vous ne confirmez pas.</div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-cta" onclick="confirmInscription(${id})">Confirmer mon inscription</button>
+    </div>`);
+}
+function confirmInscription(id) {
+  state.inscrit.add(id);
+  const o = OUTINGS.find(x => x.id === id);
+  openModal(`
+    <div class="success-icon">✓</div>
+    <h2 style="text-align:center">Inscription confirmée !</h2>
+    <p style="text-align:center">Vous recevrez un email de confirmation et un rappel la veille.<br>L'encadrant·e voit votre inscription en temps réel.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn btn-ghost" onclick="closeModal();go('#/sorties')">Retour à l'agenda</button>
+      <button class="btn btn-primary" onclick="closeModal();render()">Voir la sortie</button>
+    </div>`);
+}
+function desinscrire(id) {
+  const o = OUTINGS.find(x => x.id === id);
+  openModal(`
+    <h2>Se désinscrire ?</h2>
+    <p>${o.title} — ${fmtDate(o.date)}. Votre place sera immédiatement libérée pour un·e autre membre.</p>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Garder ma place</button>
+      <button class="btn" style="background:var(--danger);color:#fff" onclick="state.inscrit.delete(${id});closeModal();render()">Me désinscrire</button>
+    </div>`);
+}
+function alerteDemo() {
+  openModal(`
+    <h2>🔔 Alertes nouvelles sorties</h2>
+    <p>Choisissez vos activités : vous recevrez un email (ou une notification) dès qu'une sortie correspondante est publiée, ou qu'une place se libère sur une sortie suivie.</p>
+    <div class="filters" style="margin-top:12px">${Object.values(ACTIVITIES).map(a => `<button class="chip" onclick="this.classList.toggle('on')">${a.label}</button>`).join('')}</div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal()">Activer l'alerte</button>
+    </div>`);
+}
+
+/* ---------- activités ---------- */
+const ACT_INFO = {
+  alpinisme: { ref: 'Jean-Paul R.', desc: "Courses de neige, glace et rocher dans les Alpes, du F au D. École de glace et week-ends d'initiation chaque été." },
+  escalade:  { ref: 'Marc D.',      desc: "Falaise-école, grandes voies et créneaux hebdomadaires au mur. Cycles débutants chaque automne, prêt de matériel." },
+  randonnee: { ref: 'Claire V.',    desc: "Du Jura gessien aux Alpes, tous les week-ends. Niveaux balisés du familial au sportif." },
+  trail:     { ref: 'Sophie L.',    desc: "Entraînements collectifs sur les Monts Jura, reconnaissances de courses, sorties longues au lever du jour." },
+  vtt:       { ref: 'Hervé T.',     desc: "Cross-country et enduro léger sur les crêtes et les combes du Haut-Jura." },
+  canyon:    { ref: 'Nadia B.',     desc: "Descentes ludiques dans le Valromey et le Chablais, combinaisons et cordes fournies par le club." },
+  skirando:  { ref: 'Jean-Paul R.', desc: "De décembre à mai, du Jura aux 4 000. Cycle « neige et avalanches » obligatoire pour débuter, DVA fournis." },
+};
+function pageActivites() {
+  const cards = Object.entries(ACTIVITIES).map(([k, a]) => {
+    const info = ACT_INFO[k];
+    const n = OUTINGS.filter(o => o.act === k).length;
+    return `
+    <div class="card act-card" onclick="go('#/sorties?act=${k}')">
+      <div class="band" style="background:${a.color}"></div>
+      <div class="inner">
+        <h3>${a.label}</h3>
+        <p style="font-size:14px">${info.desc}</p>
+        <div class="meta-row" style="margin-top:10px">
+          <span>👤 référent·e : ${info.ref}</span>
+          <span style="color:${n ? 'var(--sorties-dark)' : '#bbb'}">📅 ${n ? n + ' sortie' + (n > 1 ? 's' : '') + ' à venir' : 'hors saison'}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  return `
+  <h1 style="margin-bottom:4px">Nos activités</h1>
+  <p class="muted">Encadrées toute l'année par des bénévoles brevetés FFCAM.</p>
+  <div class="demo-note"><b>Point démo :</b> chaque activité est <b>reliée à l'agenda</b> — cliquer une carte ouvre les sorties à venir de l'activité, déjà filtrées. Sur le site actuel, les pages activités et l'agenda (externe) s'ignorent.</div>
+  <div class="grid cols-3" style="margin-top:16px">${cards}</div>`;
+}
+
+/* ---------- adhésion ---------- */
+function pageAdhesion() {
+  return `
+  <h1 style="margin-bottom:4px">Adhérer au club</h1>
+  <p class="muted">Saison 2026–2027 · licence FFCAM incluse · tarifs indicatifs (fictifs pour la démo).</p>
+  <div class="demo-note"><b>Point démo :</b> aujourd'hui, les tarifs sont dans un <b>PDF à télécharger</b> et l'adhésion passe par un formulaire papier ou l'extranet fédéral. Ici : tarifs lisibles, parcours guidé, paiement en ligne — la <b>licence reste émise par la FFCAM</b> (pont fédéral, étape 3).</div>
+
+  <div class="price-grid">
+    <div class="card price-card"><h3>Adulte</h3><div class="amount">112 €<small>/an</small></div>
+      <ul><li>Licence + assurance FFCAM</li><li>Toutes les sorties du club</li><li>Prêt de matériel</li></ul></div>
+    <div class="card price-card"><h3>Jeune 18–24 ans</h3><div class="amount">82 €<small>/an</small></div>
+      <ul><li>Licence + assurance FFCAM</li><li>Toutes les sorties du club</li><li>Prêt de matériel</li></ul></div>
+    <div class="card price-card"><h3>Moins de 18 ans</h3><div class="amount">60 €<small>/an</small></div>
+      <ul><li>Licence + assurance FFCAM</li><li>Groupe jeunes + sorties famille</li></ul></div>
+    <div class="card price-card"><h3>Conjoint·e</h3><div class="amount">85 €<small>/an</small></div>
+      <ul><li>Licence + assurance FFCAM</li><li>Rattachée au foyer</li></ul></div>
+  </div>
+
+  <div class="steps">
+    <div class="card step"><div class="num">1</div><b>Je remplis le formulaire</b><p class="muted">Identité, contact, certificat médical si besoin. 5 minutes.</p></div>
+    <div class="card step"><div class="num">2</div><b>Je paie en ligne</b><p class="muted">Paiement sécurisé (HelloAsso). Reçu immédiat par email.</p></div>
+    <div class="card step"><div class="num">3</div><b>La FFCAM émet ma licence 🌉</b><p class="muted">Sous quelques jours — elle apparaît dans mon espace membre.</p></div>
+  </div>
+
+  <p style="margin:18px 0">
+    <button class="btn btn-cta" onclick="adhesionStep1()">Commencer mon adhésion</button>
+    <button class="btn btn-ghost" style="margin-left:8px" onclick="openModal('<h2>Carte découverte</h2><p>Pour essayer avant d\\'adhérer : 3 sorties « découverte » assurées, valables 2 mois (15&nbsp;€, déductibles de l\\'adhésion). Disponible au départ de toute sortie « ouverte aux non-membres ».</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">Essayer d'abord ? Carte découverte</button>
+  </p>`;
+}
+function adhesionStep1() {
+  openModal(`
+    <h2>Adhésion — 1/2 · Mes informations</h2>
+    <div class="form-row"><label>Nom et prénom</label><input value="Camille Exemple"></div>
+    <div class="form-row"><label>Email</label><input value="camille@exemple.fr"></div>
+    <div class="form-row"><label>Date de naissance</label><input value="12/04/1991"></div>
+    <div class="form-row"><label>Formule</label><select><option>Adulte — 112 €</option><option>Jeune 18–24 — 82 €</option><option>Moins de 18 ans — 60 €</option><option>Conjoint·e — 85 €</option></select></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="adhesionStep2()">Continuer</button>
+    </div>`);
+}
+function adhesionStep2() {
+  openModal(`
+    <h2>Adhésion — 2/2 · Récapitulatif</h2>
+    <ul class="fact-list">
+      <li><b>Adhérent·e</b> <span>Camille Exemple</span></li>
+      <li><b>Formule</b> <span>Adulte — saison 2026–2027</span></li>
+      <li><b>Licence FFCAM</b> <span>incluse (émise par la fédération)</span></li>
+      <li><b>Total</b> <span><b>112 €</b></span></li>
+    </ul>
+    <div class="demo-note"><b>Point démo :</b> le paiement s'ouvrirait ici dans HelloAsso (déjà utilisé par le club) — aucune donnée bancaire ne transite par le site.</div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="adhesionStep1()">← Retour</button>
+      <button class="btn btn-cta" onclick="adhesionOk()">Payer 112 € (démo)</button>
+    </div>`);
+}
+function adhesionOk() {
+  openModal(`
+    <div class="success-icon">✓</div>
+    <h2 style="text-align:center">Bienvenue au club !</h2>
+    <p style="text-align:center">Adhésion enregistrée. Votre licence FFCAM sera visible dans votre espace membre dès son émission — vous recevrez un email.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn btn-primary" onclick="closeModal();go('#/membre')">Découvrir mon espace membre</button>
+    </div>`);
+}
+
+/* ---------- le club ---------- */
+function pageClub() {
+  const bureau = [
+    ['Philippe G.', 'Président'], ['Anne S.', 'Vice-présidente'], ['Luc M.', 'Trésorier'],
+    ['Emma R.', 'Secrétaire'], ['Karim B.', 'Resp. matériel'], ['Julie P.', 'Resp. formation'],
+  ].map(([n, r]) => `<div class="card"><div class="avatar">${n.split(' ').map(w => w[0]).join('')}</div><div><b>${n}</b><br><span class="muted">${r}</span></div></div>`).join('');
+  return `
+  <h1 style="margin-bottom:4px">Le club</h1>
+  <p class="muted">Association affiliée à la FFCAM — club n° 0114.</p>
+  <div class="demo-note"><b>Point démo :</b> sur le site actuel, la page Contact n'affiche <b>ni email, ni téléphone, ni carte</b> — uniquement un formulaire avec CAPTCHA. Ici, tous les canaux sont directs.</div>
+
+  <div class="detail-grid" style="margin-top:16px">
+    <div>
+      <div class="card">
+        <h2 style="margin-bottom:8px">Qui sommes-nous ?</h2>
+        <p>Depuis plus de 40 ans, le Club Alpin Français du Pays de Gex fait vivre la montagne entre Jura et Alpes : <b>700 membres</b>, <b>25 encadrant·es bénévoles</b>, <b>plus de 150 sorties par an</b> dans 7 activités, un groupe jeunes et une école d'aventure.</p>
+        <div class="section-head"><h2>Le bureau</h2></div>
+        <div class="bureau-grid">${bureau}</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2 style="margin-bottom:8px">Contact</h2>
+        <ul class="fact-list">
+          <li><b>Email</b> <a href="mailto:capdg@ffcam.fr">capdg@ffcam.fr</a></li>
+          <li><b>Téléphone</b> <span>04 50 00 00 00</span></li>
+          <li><b>Adresse</b> <span style="text-align:right">135 rue de Genève<br>01170 Gex</span></li>
+          <li><b>Permanence</b> <span>jeudi 20h–21h</span></li>
+        </ul>
+        <div class="map"><b>📍 Local du club — Gex</b></div>
+        <button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openModal('<h2>Écrire au club</h2><p>Un formulaire simple (sans CAPTCHA bloquant) compléterait les canaux directs ci-dessus, avec un choix du destinataire : bureau, adhésion, ou référent·e d\\'activité.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">✉️ Ou via le formulaire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Derniers récits & carnets de route</h2><a href="#/recits">Tous les récits ›</a></div>
+  <div class="grid cols-3">${RECITS.slice(0, 3).map(r => `
+    <div class="card actu-card" onclick="go('#/recits')"><span class="badge">${ACTIVITIES[r.act].label}</span>
+      <h3 style="margin-top:8px">${r.title}</h3><p class="muted">« ${r.excerpt} »</p></div>`).join('')}
+  </div>
+
+  <div class="section-head"><h2>Autour du club</h2></div>
+  <div class="grid cols-3">
+    <div class="card doc-card" onclick="go('#/encadrants')"><span class="ico">🎓</span><div><b>Annuaire des encadrant·es</b><br><span class="muted">Par activité, avec brevets</span></div></div>
+    <div class="card doc-card" onclick="go('#/partenaires')"><span class="ico">🤝</span><div><b>Partenaires & avantages</b><br><span class="muted">Réductions sur licence</span></div></div>
+    <div class="card doc-card" onclick="newsletterDemo()"><span class="ico">📬</span><div><b>Newsletter</b><br><span class="muted">Le résumé mensuel du club</span></div></div>
+  </div>`;
+}
+
+/* ---------- espace membre ---------- */
+function pageMembre() {
+  const mesSorties = OUTINGS.filter(o => !o.cancelled && state.inscrit.has(o.id));
+  const suivies = OUTINGS.filter(o => !o.cancelled && state.fav.has(o.id) && !state.inscrit.has(o.id));
+  return `
+  <div class="member-head">
+    <div class="avatar">CE</div>
+    <div><h1 style="font-size:24px">Bonjour Camille</h1><span class="muted">Membre depuis 2024 · licence 2026 ✓ valide · <a href="#/connexion">se déconnecter</a></span></div>
+    <a class="btn btn-ghost" style="margin-left:auto" href="#/encadrant">🎒 Mode encadrant →</a>
+  </div>
+
+  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-left:4px solid var(--activites);margin-bottom:16px">
+    <span>🗓 <b>Renouvellement 2026-2027 ouvert</b> — votre adhésion actuelle court jusqu'au 30 septembre.</span>
+    <a class="btn btn-cta" style="margin-left:auto;padding:7px 14px;font-size:13.5px" href="#/adhesion">Renouveler</a>
+  </div>
+  <div class="demo-note"><b>Point démo :</b> aujourd'hui, la vie du membre est éclatée sur <b>3 sites fédéraux sans lien entre eux</b> (vitrine, ALPI, extranet). Ici : mes sorties, mes alertes et mes documents fédéraux au même endroit — les documents restent chez la FFCAM (🌉 pont, un clic).</div>
+
+  <div class="section-head"><h2>Mes prochaines sorties</h2><a href="#/sorties">Trouver une sortie →</a></div>
+  ${mesSorties.length ? `<div class="grid cols-3">${mesSorties.map(sortieCard).join('')}</div>`
+    : `<div class="card" style="text-align:center;padding:30px">Aucune inscription pour l'instant — <a href="#/sorties">parcourir l'agenda</a>.<br><span class="muted">(Astuce démo : inscrivez-vous à une sortie, elle apparaîtra ici.)</span></div>`}
+
+  <div class="section-head"><h2>Sorties que je suis</h2></div>
+  ${suivies.length ? `<div class="grid cols-3">${suivies.map(sortieCard).join('')}</div>`
+    : `<div class="card" style="text-align:center;padding:30px">Aucune sortie suivie — cliquez l'étoile ☆ d'une sortie pour être prévenu·e (place libérée, changement d'horaire…).</div>`}
+
+  <div class="section-head"><h2>Mes documents fédéraux 🌉</h2></div>
+  <div class="grid cols-3">
+    <div class="card doc-card" onclick="pont()"><span class="ico">🪪</span><div><b>Ma licence 2026</b><br><span class="muted">PDF · émise par la FFCAM</span></div></div>
+    <div class="card doc-card" onclick="pont()"><span class="ico">🛡️</span><div><b>Attestation d'assurance</b><br><span class="muted">PDF · FFCAM / assureur fédéral</span></div></div>
+    <div class="card doc-card" onclick="pont()"><span class="ico">🎓</span><div><b>Mes formations & brevets</b><br><span class="muted">Espace licencié FFCAM</span></div></div>
+    <div class="card doc-card" onclick="pont()"><span class="ico">👪</span><div><b>Mes infos fédérales & famille</b><br><span class="muted">Coordonnées, rattachements</span></div></div>
+  </div>
+
+  <div class="section-head"><h2>Outils du club</h2><a href="#/outils">Tout voir →</a></div>
+  <div class="grid cols-3">
+    <div class="card doc-card" onclick="go('#/outils')"><span class="ico">🎒</span><div><b>Matériel & bibliothèque</b><br><span class="muted">Inventaire, prêt, réservation</span></div></div>
+    <div class="card doc-card" onclick="go('#/outils')"><span class="ico">🚗</span><div><b>Covoiturage</b><br><span class="muted">Équipages par secteur, frais partagés</span></div></div>
+    <div class="card doc-card" onclick="go('#/outils')"><span class="ico">🧮</span><div><b>Calculateur de frais</b><br><span class="muted">Partage équitable post-sortie</span></div></div>
+  </div>
+
+  <div class="section-head"><h2>Mes notifications</h2></div>
+  <div class="card" style="max-width:560px">
+    <ul class="pref-list">
+      <li>Nouvelles sorties dans mes activités <span class="muted">(Randonnée, Trail)</span> <input type="checkbox" checked></li>
+      <li>Place libérée sur une sortie suivie <input type="checkbox" checked></li>
+      <li>Rappel la veille d'une sortie <input type="checkbox" checked></li>
+      <li>Nouveau récit d'une sortie où j'étais <input type="checkbox" checked></li>
+      <li>Newsletter mensuelle du club <input type="checkbox"></li>
+    </ul>
+    <p class="muted" style="margin-top:8px">Par email — d'autres canaux (notifications mobiles) pourront s'ajouter.</p>
+  </div>`;
+}
+
+/* ---------- back-office encadrant ---------- */
+const PARTICIPANTS = [
+  { n: 'Théo B.',     st: 'ok',   sorties: 14, annul: '7 %',  note: 'Autonome, véhicule 4 places' },
+  { n: 'Lise K.',     st: 'ok',   sorties: 3,  annul: '0 %',  note: 'Nouvelle adhérente 2026' },
+  { n: 'Romain F.',   st: 'wait', sorties: 22, annul: '18 %', note: '2 annulations tardives cette saison' },
+  { n: 'Aïcha M.',    st: 'ok',   sorties: 9,  annul: '0 %',  note: 'Co-encadrante pressentie' },
+  { n: 'Paul V.',     st: 'wait', sorties: 1,  annul: '—',    note: 'Première sortie club' },
+];
+function pageEncadrant() {
+  const mine = OUTINGS.filter(o => o.enc === 'Sophie L.');
+  const rows = mine.map(o => {
+    const left = o.cap - o.taken - (state.inscrit.has(o.id) ? 1 : 0);
+    const st = o.cancelled ? '<span class="st cancel">Annulée</span>'
+      : left <= 0 ? '<span class="st full">Complète</span>' : '<span class="st pub">Publiée</span>';
+    return `<tr>
+      <td><a href="#/sortie/${o.id}">${o.title}</a></td>
+      <td>${fmtDate(o.date)}</td>
+      <td>${st}</td>
+      <td>${o.taken + (state.inscrit.has(o.id) ? 1 : 0)}/${o.cap}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:12.5px" onclick="gererInscriptions(${o.id})">Inscriptions</button>
+        ${o.cancelled ? '' : `<button class="btn btn-ghost" style="padding:4px 10px;font-size:12.5px;color:var(--danger)" onclick="annulerSortie(${o.id})">Annuler</button>`}
+      </td></tr>`;
+  }).join('');
+  return `
+  <div class="member-head">
+    <div class="avatar" style="background:var(--activites)">SL</div>
+    <div><h1 style="font-size:24px">Espace encadrant</h1><span class="muted">Vue démo : Sophie L., encadrante trail & escalade · <a href="#/admin">vue administration →</a></span></div>
+    <button class="btn btn-cta" style="margin-left:auto" onclick="creerSortie()">+ Créer une sortie</button>
+  </div>
+  <div class="demo-note"><b>Point démo :</b> aujourd'hui, ce back-office est dans ALPI — accès conditionné à une <b>permission + un questionnaire</b>, sans stats participants ni outil de communication. Ici : gestion des sorties et des inscriptions, <b>historique de chaque participant</b> (cliquez un nom), email groupé, groupe de discussion. Et « + Créer une sortie » <b>fonctionne vraiment</b> : la sortie apparaît dans l'agenda public.</div>
+
+  <div class="section-head"><h2>Mes sorties</h2></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="list">
+      <tr><th>Sortie</th><th>Date</th><th>Statut</th><th>Inscrits</th><th></th></tr>
+      ${rows}
+    </table>
+  </div>
+
+  <div class="section-head"><h2>Inscriptions à valider</h2></div>
+  <div class="card">
+    <p style="font-size:14px">2 demandes en attente sur <b>Trail des Monts Jura — reconnaissance</b> :</p>
+    <table class="list" style="margin-top:8px">
+      ${PARTICIPANTS.filter(p => p.st === 'wait').map(p => `
+      <tr><td><a href="#" onclick="statsParticipant('${p.n}');return false">${p.n}</a></td>
+        <td class="muted">${p.note}</td>
+        <td style="white-space:nowrap;text-align:right">
+          <button class="btn btn-primary" style="padding:4px 12px;font-size:12.5px" onclick="openModal('<h2>✓ Inscription validée</h2><p>${p.n} reçoit une confirmation par email avec le point de rendez-vous.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>OK</button></div>')">Valider</button>
+          <button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Refuser</button>
+        </td></tr>`).join('')}
+    </table>
+  </div>`;
+}
+function gererInscriptions(id) {
+  const o = OUTINGS.find(x => x.id === id);
+  openModal(`
+    <h2>Inscriptions — ${o.title}</h2>
+    <p class="muted">${fmtDate(o.date)} · ${o.taken + (state.inscrit.has(o.id) ? 1 : 0)}/${o.cap} inscrit·es</p>
+    <table class="list" style="margin:12px 0">
+      ${PARTICIPANTS.map(p => `<tr>
+        <td><a href="#" onclick="statsParticipant('${p.n}');return false">${p.n}</a></td>
+        <td><span class="st ${p.st}">${p.st === 'ok' ? 'Confirmée' : 'En attente'}</span></td>
+      </tr>`).join('')}
+    </table>
+    <div class="demo-note"><b>Point démo :</b> cliquez un nom pour l'<b>historique participant</b> — inexistant sur ALPI aujourd'hui.</div>
+    <div class="actions" style="justify-content:space-between">
+      <span>
+        <button class="btn btn-ghost" onclick="openModal('<h2>✉️ Email aux participants</h2><p>Rédigez un message : il part aux ${o.cap - 3} inscrit·es confirmé·es (rendez-vous, matériel, météo…).</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">✉️ Email groupé</button>
+        <button class="btn btn-ghost" onclick="openModal('<h2>💬 Groupe de discussion</h2><p>Génère un lien d\\'invitation WhatsApp (ou autre) partagé uniquement avec les inscrit·es confirmé·es de la sortie.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">💬 Créer le groupe</button>
+      </span>
+      <button class="btn btn-primary" onclick="closeModal()">Fermer</button>
+    </div>`);
+}
+function statsParticipant(nom) {
+  const p = PARTICIPANTS.find(x => x.n === nom);
+  openModal(`
+    <h2>👤 ${p.n}</h2>
+    <ul class="fact-list" style="margin-top:10px">
+      <li><b>Sorties avec le club</b> <span>${p.sorties}</span></li>
+      <li><b>Taux d'annulation</b> <span>${p.annul}</span></li>
+      <li><b>Licence 2026</b> <span>✓ valide</span></li>
+      <li><b>Note</b> <span style="text-align:right">${p.note}</span></li>
+    </ul>
+    <p class="muted" style="margin-top:10px">Historique visible des seuls encadrant·es, pour adapter le groupe et anticiper les désistements.</p>
+    <div class="actions"><button class="btn btn-primary" onclick="closeModal()">Fermer</button></div>`);
+}
+function creerSortie() {
+  openModal(`
+    <h2>Créer une sortie</h2>
+    <div class="form-row"><label>Titre</label><input id="ns-titre" value="Coucher de soleil au Petit Montrond"></div>
+    <div class="form-row"><label>Activité</label><select id="ns-act">${Object.entries(ACTIVITIES).map(([k, a]) => `<option value="${k}" ${k === 'randonnee' ? 'selected' : ''}>${a.label}</option>`).join('')}</select></div>
+    <div class="form-row"><label>Date</label><input id="ns-date" value="2026-07-24" type="date"></div>
+    <div class="form-row"><label>Niveau</label><select id="ns-lvl">${LEVELS.map(l => `<option>${l}</option>`).join('')}</select></div>
+    <div class="form-row"><label>Places</label><input id="ns-cap" value="10" type="number"></div>
+    <div class="form-row"><label>Rendez-vous</label><input id="ns-dep" value="Col de la Faucille, 19h30"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-cta" onclick="publierSortie()">Publier la sortie</button>
+    </div>`);
+}
+function publierSortie() {
+  const v = id => document.getElementById(id).value;
+  const o = {
+    id: Math.max(...OUTINGS.map(x => x.id)) + 1,
+    title: v('ns-titre'), act: v('ns-act'), date: v('ns-date') || '2026-07-24',
+    lvl: v('ns-lvl'), enc: 'Sophie L.', taken: 0, cap: Number(v('ns-cap')) || 10,
+    dplus: 350, depart: v('ns-dep'),
+    desc: "Sortie créée en direct pendant la démo — elle est immédiatement visible dans l'agenda public, avec inscription en ligne ouverte.",
+  };
+  OUTINGS.push(o);
+  openModal(`
+    <div class="success-icon">✓</div>
+    <h2 style="text-align:center">Sortie publiée !</h2>
+    <p style="text-align:center">Elle est en ligne dans l'agenda. Les membres ayant une alerte « ${ACTIVITIES[o.act].label} » sont notifiés.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn btn-ghost" onclick="closeModal();render()">Rester ici</button>
+      <button class="btn btn-primary" onclick="closeModal();go('#/sortie/${o.id}')">Voir la sortie publiée</button>
+    </div>`);
+}
+function annulerSortie(id) {
+  const o = OUTINGS.find(x => x.id === id);
+  openModal(`
+    <h2>Annuler « ${o.title} » ?</h2>
+    <div class="warn-note"><b>Action sensible :</b> les ${o.taken + (state.inscrit.has(o.id) ? 1 : 0)} inscrit·es seront prévenu·es par email et la sortie sera retirée de l'agenda. Un motif est demandé (météo, conditions, encadrement…).</div>
+    <div class="form-row"><label>Motif (communiqué aux inscrit·es)</label><input value="Créneau météo trop incertain"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Ne pas annuler</button>
+      <button class="btn" style="background:var(--danger);color:#fff" onclick="OUTINGS.find(x=>x.id===${id}).cancelled=true;closeModal();render()">Confirmer l'annulation</button>
+    </div>`);
+}
+
+/* ---------- outils du club ---------- */
+const MATERIEL = [
+  ['DVA Mammut Barryvox', 'Sécurité neige', 2019, 'ok', '12 unités'],
+  ['Cordes 60 m Beal', 'Escalade / alpi', 2021, 'ok', '6 unités'],
+  ['Casques Petzl Boreo', 'Escalade / alpi', 2017, 'obso', '10 unités — à réformer (10 ans en 2027)'],
+  ['Baudriers enfants', 'Escalade', 2016, 'obso', '8 unités — contrôle EPI dépassé'],
+  ['Raquettes TSL', 'Hiver', 2022, 'ok', '15 paires'],
+  ['Combinaisons canyon', 'Canyon', 2020, 'ok', '9 unités'],
+];
+function pageOutils() {
+  return `
+  <h1 style="margin-bottom:4px">Outils du club</h1>
+  <p class="muted">Modules pratiques pour les membres, les encadrant·es et le bureau.</p>
+  <div class="demo-note"><b>Point démo :</b> rien de tout cela n'existe aujourd'hui (au mieux une page statique « prêt de matériel »). L'inventaire alerte automatiquement sur le matériel à réformer (normes EPI), et le <b>calculateur de frais est fonctionnel</b> — essayez-le.</div>
+
+  <div class="section-head"><h2>🎒 Inventaire du matériel</h2></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="list">
+      <tr><th>Matériel</th><th>Usage</th><th>Achat</th><th>État</th></tr>
+      ${MATERIEL.map(([n, u, y, st, note]) => `<tr>
+        <td><b>${n}</b><br><span class="muted">${note}</span></td><td>${u}</td><td>${y}</td>
+        <td>${st === 'obso' ? '<span class="obso">⚠ à réformer</span>' : '<span style="color:var(--sorties-dark)">✓ en service</span>'}</td>
+      </tr>`).join('')}
+    </table>
+    <p class="muted" style="margin-top:10px">⚠ Le bureau et le/la resp. matériel reçoivent une alerte quand une durée de vie EPI arrive à échéance. Réservation d'un prêt : depuis la page de chaque sortie. Location longue durée réservée aux encadrant·es.</p>
+  </div>
+
+  <div class="section-head"><h2>📚 Bibliothèque du club</h2></div>
+  <div class="card">
+    <table class="list">
+      <tr><td><b>Topo escalade « Jura Sud »</b></td><td class="muted">disponible</td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Emprunter</button></td></tr>
+      <tr><td><b>Carte IGN 3328 OT Crêt de la Neige</b></td><td class="muted">empruntée — retour 18/07</td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Réserver</button></td></tr>
+      <tr><td><b>« Neige et avalanches » — F. Sivardière</b></td><td class="muted">disponible</td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Emprunter</button></td></tr>
+    </table>
+  </div>
+
+  <div class="section-head"><h2>🚗 Covoiturage</h2></div>
+  <div class="card">
+    <p style="font-size:14.5px">Sur chaque sortie, les inscrit·es indiquent (s'ils le veulent) leur <b>secteur de départ</b> — jamais l'adresse exacte. Le site propose des équipages par proximité et estime les frais à partager selon le barème du club.</p>
+    <div class="map" style="margin-top:12px"><b>📍 Gex ×3 · Ferney ×2 · Divonne ×1 · St-Genis ×2</b></div>
+  </div>
+
+  <div class="section-head"><h2>🧮 Calculateur de frais post-sortie</h2></div>
+  <div class="card">
+    <p class="muted">Rempli par l'encadrant·e ou le/la conducteur·ice au retour — le partage équitable s'affiche instantanément.</p>
+    <div class="calc-grid">
+      <div class="form-row"><label>Distance A/R (km)</label><input id="c-km" type="number" value="140" oninput="calcFrais()"></div>
+      <div class="form-row"><label>Barème (€/km)</label><input id="c-bar" type="number" step="0.05" value="0.30" oninput="calcFrais()"></div>
+      <div class="form-row"><label>Péages (€)</label><input id="c-peage" type="number" value="12" oninput="calcFrais()"></div>
+      <div class="form-row"><label>Autres frais (€)</label><input id="c-autres" type="number" value="0" oninput="calcFrais()"></div>
+      <div class="form-row"><label>Personnes / véhicule</label><input id="c-pers" type="number" value="4" oninput="calcFrais()"></div>
+    </div>
+    <div class="calc-out">
+      <div>Coût du véhicule<b id="c-total">54,00 €</b></div>
+      <div>Par personne<b id="c-pp">13,50 €</b></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Le détail peut être envoyé aux participants en un clic (et archivé pour le remboursement des frais d'encadrement).</p>
+  </div>`;
+}
+function calcFrais() {
+  const g = id => Number(document.getElementById(id).value) || 0;
+  const total = g('c-km') * g('c-bar') + g('c-peage') + g('c-autres');
+  const pers = Math.max(1, g('c-pers'));
+  const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  document.getElementById('c-total').textContent = eur(total);
+  document.getElementById('c-pp').textContent = eur(total / pers);
+}
+
+/* ---------- actualités ---------- */
+const ACTUS = [
+  { id: 1, date: '2026-06-28', cat: 'Vie du club', title: 'Le refuge du club fait peau neuve', excerpt: 'Retour en images sur le chantier bénévole de juin.', body: ["Trois week-ends de chantier, vingt bénévoles, et un toit entièrement refait : le chalet du club au pied du Colomby est prêt pour l'été.", "Merci à toutes celles et ceux qui sont venus donner un coup de main — mention spéciale à l'équipe cuisine. Prochaine étape : l'isolation du dortoir, chantier prévu à l'automne."] },
+  { id: 2, date: '2026-06-15', cat: 'Résultats', title: 'Résultats du Trail des Monts Jura', excerpt: 'Belle moisson pour les couleurs du club.', body: ["Onze membres au départ, onze à l'arrivée — et deux podiums par équipe. Les conditions étaient idéales sur les crêtes.", "Rendez-vous en septembre pour la reconnaissance du parcours 2026, ouverte à tous les niveaux (voir l'agenda)."] },
+  { id: 3, date: '2026-06-02', cat: 'Escalade', title: 'Nouveaux créneaux escalade au mur', excerpt: 'Dès septembre, deux créneaux jeunes supplémentaires.', body: ["Face à la demande, le club ouvre deux créneaux jeunes supplémentaires le mercredi après-midi au mur de Gex, encadrés par Julie P. et Marc D.", "Les inscriptions ouvriront fin août ; les adhérents recevront une alerte."] },
+  { id: 4, date: '2026-05-20', cat: 'Formation', title: 'Recyclage secourisme : 12 encadrants formés', excerpt: 'Une journée PSC1 spéciale milieu montagnard.', body: ["Douze de nos encadrant·es ont suivi la journée de recyclage premiers secours, avec des mises en situation spécifiques à la montagne.", "La sécurité reste le premier engagement du club : tous nos encadrants sont brevetés FFCAM et recyclés régulièrement."] },
+  { id: 5, date: '2025-11-08', cat: 'Vie du club', title: 'AG 2025 : le club passe les 700 membres', excerpt: 'Record d’affluence et nouveau bureau.', body: ["L'assemblée générale a réuni plus de 120 personnes à la salle des fêtes de Gex. Le cap des 700 adhérents est franchi.", "Le rapport moral et le rapport financier ont été adoptés à l'unanimité. Bienvenue aux nouveaux membres du comité !"] },
+  { id: 6, date: '2025-09-14', cat: 'Jeunes', title: 'Rentrée du groupe jeunes : record d’inscriptions', excerpt: '38 jeunes inscrits pour la saison 2025-2026.', body: ["Le groupe jeunes fait le plein : 38 inscrits de 8 à 17 ans, répartis sur trois créneaux d'escalade et un programme montagne un week-end par mois.", "Merci aux encadrant·es qui rendent ce programme possible."] },
+];
+function pageActus(q) {
+  const s = (q.get('s') || '').toLowerCase();
+  const year = q.get('annee') || '';
+  let list = ACTUS;
+  if (s) list = list.filter(a => (a.title + ' ' + a.excerpt + ' ' + a.cat).toLowerCase().includes(s));
+  if (year) list = list.filter(a => a.date.startsWith(year));
+  const years = [...new Set(ACTUS.map(a => a.date.slice(0, 4)))];
+  return `
+  <h1 style="margin-bottom:4px">Actualités</h1>
+  <p class="muted">La vie du club, les résultats, les annonces.</p>
+  <div class="demo-note"><b>Point démo :</b> recherche plein texte + archive par année — sur le site actuel, les actus anciennes deviennent introuvables (pas d'archive navigable, pas de recherche).</div>
+  <div class="search-row">
+    <input placeholder="Rechercher une actu… (essayez « refuge »)" value="${s}" onkeyup="if(event.key==='Enter')go('#/actus?s='+encodeURIComponent(this.value)${year ? `+'&annee=${year}'` : ''})">
+    ${years.map(y => `<button class="chip ${year === y ? 'on' : ''}" onclick="go('#/actus?${s ? 's=' + encodeURIComponent(s) + '&' : ''}${year === y ? '' : 'annee=' + y}')">${y}</button>`).join('')}
+  </div>
+  ${list.length ? `<div class="grid cols-3">${list.map(a => `
+    <div class="card actu-card" onclick="go('#/actu/${a.id}')">
+      <span class="muted">${fmtDate(a.date, { day: 'numeric', month: 'long', year: 'numeric' })} · ${a.cat}</span>
+      <h3 style="margin:6px 0 4px">${a.title}</h3>
+      <p class="muted">${a.excerpt}</p>
+    </div>`).join('')}</div>`
+    : `<div class="card" style="text-align:center;padding:36px">Aucune actu ne correspond à « ${s} ».</div>`}`;
+}
+function pageActu(id) {
+  const a = ACTUS.find(x => x.id === Number(id));
+  if (!a) return `<div class="stub card"><h1>Article introuvable</h1></div>`;
+  return `
+  <div class="article">
+    <div class="breadcrumb"><a href="#/actus">← Toutes les actualités</a></div>
+    <span class="badge">${a.cat}</span>
+    <h1 style="margin:8px 0 4px">${a.title}</h1>
+    <span class="muted">${fmtDate(a.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+    <div class="photo-band" style="background:${photoBg('randonnee')}"></div>
+    ${a.body.map(p => `<p>${p}</p>`).join('')}
+  </div>`;
+}
+
+/* ---------- récits / carnets de route ---------- */
+const RECITS = [
+  { id: 1, act: 'alpinisme', date: '2026-06-21', author: 'Théo B.',     title: 'Week-end initiation aux Écrins', excerpt: 'Premiers crampons pour six d’entre nous, sous un soleil parfait.' },
+  { id: 2, act: 'randonnee', date: '2026-06-07', author: 'Claire V.',   title: 'La Haute Route du Jura en 3 jours', excerpt: 'Du Crêt de Chalam à la Dôle par les crêtes, 62 km de bonheur.' },
+  { id: 3, act: 'canyon',    date: '2026-05-30', author: 'Nadia B.',    title: 'Le Groin, enfin dans l’eau !', excerpt: 'Neuf sourires au pied du dernier rappel — l’ouverture de saison rêvée.' },
+  { id: 4, act: 'trail',     date: '2026-05-17', author: 'Sophie L.',   title: 'Maxi-Race : trois finishers du club', excerpt: '87 km autour du lac d’Annecy, récit d’une longue journée.' },
+  { id: 5, act: 'escalade',  date: '2026-04-26', author: 'Marc D.',     title: 'Premières grandes voies à Presles', excerpt: 'Trois cordées débutantes, 250 mètres de calcaire au-dessus de la Bourne.' },
+  { id: 6, act: 'skirando',  date: '2026-03-15', author: 'Jean-Paul R.', title: 'Couloir du Reculet en conditions parfaites', excerpt: 'Neige froide, ciel bleu : le couloir NW skié en bonnes conditions.' },
+];
+function pageRecits(q) {
+  const selActs = (q.get('act') || '').split(',').filter(Boolean);
+  const list = selActs.length ? RECITS.filter(r => selActs.includes(r.act)) : RECITS;
+  const toggleIn = (arr, v) => { const s = new Set(arr); s.has(v) ? s.delete(v) : s.add(v); return [...s].join(','); };
+  return `
+  <div class="section-head" style="margin-top:0"><div><h1 style="margin-bottom:4px">Récits & carnets de route</h1>
+    <p class="muted">Racontés par les membres, au retour des sorties.</p></div>
+    <button class="btn btn-cta" style="margin-left:auto" onclick="openModal('<h2>✍️ Racontez votre sortie</h2><p>Un éditeur simple : titre, texte, photos. Le récit est relié à la sortie — les participant·es sont <b>notifié·es à la publication</b> (fini les récits que personne ne voit passer).</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">✍️ Racontez votre sortie</button></div>
+  <div class="filters">${Object.entries(ACTIVITIES).map(([k, a]) =>
+    `<button class="chip ${selActs.includes(k) ? 'on' : ''}" onclick="go('#/recits?act=${toggleIn(selActs, k)}')">${a.label}</button>`).join('')}</div>
+  ${list.length ? `<div class="grid cols-3">${list.map(r => `
+    <div class="card sortie-card" onclick="openModal('<h2>${r.title}</h2><p class=muted>${fmtDate(r.date, { day: 'numeric', month: 'long', year: 'numeric' })} · par ${r.author}</p><p style=margin-top:10px>${r.excerpt} <i>(texte complet et photos dans la version réelle — les participant·es de la sortie sont notifié·es à la publication.)</i></p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Fermer</button></div>')">
+      <div class="photo" style="background:${photoBg(r.act)}"><span class="st-pill">${ACTIVITIES[r.act].label}</span></div>
+      <div class="body">
+        <span class="date">${fmtDate(r.date, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+        <h3>${r.title}</h3>
+        <span class="enc-line">par ${r.author}</span>
+        <p class="muted" style="margin-top:4px">${r.excerpt}</p>
+      </div>
+    </div>`).join('')}</div>`
+    : `<div class="card" style="text-align:center;padding:36px">Aucun récit pour ces activités — soyez le premier à raconter !</div>`}`;
+}
+
+/* ---------- annuaire des encadrants ---------- */
+const ENCADRANTS = [
+  { n: 'Claire V.',    acts: ['randonnee'],             brevets: ['Initiatrice randonnée montagne'],                 depuis: 2015 },
+  { n: 'Marc D.',      acts: ['escalade'],              brevets: ['Initiateur escalade SNE'],                        depuis: 2018 },
+  { n: 'Sophie L.',    acts: ['trail', 'escalade'],     brevets: ['Initiatrice trail', 'Initiatrice escalade'],      depuis: 2019 },
+  { n: 'Jean-Paul R.', acts: ['alpinisme', 'skirando'], brevets: ['Initiateur alpinisme', 'Initiateur ski-alpinisme'], depuis: 2009 },
+  { n: 'Nadia B.',     acts: ['canyon'],                brevets: ['Initiatrice canyonisme'],                         depuis: 2021 },
+  { n: 'Hervé T.',     acts: ['vtt', 'randonnee'],      brevets: ['Initiateur VTT'],                                 depuis: 2016 },
+  { n: 'Julie P.',     acts: ['escalade'],              brevets: ['Instructrice escalade'],                          depuis: 2012 },
+  { n: 'Karim B.',     acts: ['alpinisme'],             brevets: ['Initiateur terrain aventure'],                    depuis: 2020 },
+];
+function pageEncadrants(q) {
+  const s = (q.get('s') || '').toLowerCase();
+  const act = q.get('act') || '';
+  let list = ENCADRANTS;
+  if (act) list = list.filter(e => e.acts.includes(act));
+  if (s) list = list.filter(e => (e.n + ' ' + e.brevets.join(' ')).toLowerCase().includes(s));
+  return `
+  <h1 style="margin-bottom:4px">Annuaire des encadrant·es</h1>
+  <p class="muted">${ENCADRANTS.length} bénévoles brevetés FFCAM font vivre les activités du club.</p>
+  <div class="demo-note"><b>Point démo :</b> filtre par activité + recherche — aujourd'hui, la liste des encadrants est une page statique sans filtre, souvent périmée. Ici, elle est alimentée par le back-office (annuaire administré, §Admin).</div>
+  <div class="search-row">
+    <input placeholder="Rechercher un nom, un brevet…" value="${s}" onkeyup="if(event.key==='Enter')go('#/encadrants?s='+encodeURIComponent(this.value)${act ? `+'&act=${act}'` : ''})">
+    ${Object.entries(ACTIVITIES).map(([k, a]) => `<button class="chip ${act === k ? 'on' : ''}" onclick="go('#/encadrants?${s ? 's=' + encodeURIComponent(s) + '&' : ''}${act === k ? '' : 'act=' + k}')">${a.label}</button>`).join('')}
+  </div>
+  <div class="grid cols-3">${list.map(e => `
+    <div class="card enc-card">
+      <div class="avatar">${e.n.split(' ').map(w => w[0]).join('')}</div>
+      <div>
+        <b>${e.n}</b> <span class="muted">· depuis ${e.depuis}</span><br>
+        ${e.acts.map(k => `<span class="act-tag" style="background:${ACTIVITIES[k].color};font-size:11px">${ACTIVITIES[k].label}</span>`).join(' ')}<br>
+        ${e.brevets.map(b => `<span class="brevet">🎓 ${b}</span>`).join('')}
+        <br><a href="#" style="font-size:13px" onclick="openModal('<h2>Contacter ${e.n}</h2><p>Message relayé par le site — l\\'adresse email personnelle de l\\'encadrant·e n\\'est jamais exposée publiquement.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>');return false">✉️ Contacter</a>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ---------- partenaires ---------- */
+function pagePartenaires() {
+  const partners = [
+    ['🏔', 'Vertige Sports — Gex', 'Matériel montagne & escalade', '-10 % sur présentation de la licence'],
+    ['🥾', 'La Cordée — Ferney', 'Chaussures & textile outdoor', '-15 % deux fois par an (semaines membres)'],
+    ['🛌', 'Refuge du Gralet', 'Nuitées dans le Haut-Jura', 'Tarif club sur les nuitées de groupe'],
+    ['🧀', 'Fromagerie des Monts Jura', 'Le ravito local', 'Panier sortie à prix coûtant pour les sorties club'],
+  ];
+  return `
+  <h1 style="margin-bottom:4px">Partenaires & avantages</h1>
+  <p class="muted">Ils soutiennent le club — et font des avantages aux membres (exemples fictifs).</p>
+  <div class="grid cols-3" style="margin-top:16px">${partners.map(([ico, n, d, av]) => `
+    <div class="card" style="display:flex;gap:14px">
+      <div class="partner-logo">${ico}</div>
+      <div><b>${n}</b><br><span class="muted">${d}</span><br><span class="badge" style="margin-top:6px">${av}</span></div>
+    </div>`).join('')}
+  </div>
+  <div class="demo-note"><b>Point démo :</b> l'avantage s'active sur présentation de la <b>licence</b> — accessible en un clic depuis l'espace membre (pont fédéral), y compris hors connexion sur mobile.</div>`;
+}
+
+/* ---------- connexion ---------- */
+function pageConnexion() {
+  return `
+  <div class="login-wrap">
+    <div class="card" style="padding:28px">
+      <h1 style="font-size:22px;margin-bottom:4px">Connexion</h1>
+      <p class="muted" style="margin-bottom:16px">Espace réservé aux membres du club.</p>
+      <div class="form-row"><label>Email</label><input value="camille@exemple.fr"></div>
+      <div class="form-row"><label>Mot de passe</label><input type="password" value="••••••••••"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:6px" onclick="go('#/membre')">Se connecter</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="pont()">🌉 Se connecter avec mon compte FFCAM <span class="muted">(à l'étude)</span></button>
+      <p style="text-align:center;margin-top:12px;font-size:13px"><a href="#" onclick="openModal('<h2>Mot de passe oublié</h2><p>Un lien de réinitialisation serait envoyé à votre adresse email d\\'adhérent·e.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>');return false">Mot de passe oublié ?</a> · <a href="#/adhesion">Pas encore membre ?</a></p>
+    </div>
+    <div class="demo-note"><b>Point démo :</b> un seul compte pour tout le site club (sorties, récits, outils). La connexion via le SSO fédéral est notée « à l'étude » (décision d'archi à venir) — en attendant, compte propre au site.</div>
+  </div>`;
+}
+
+/* ---------- administration du club ---------- */
+function pageAdmin() {
+  const actBars = [['Randonnée', 34, 'randonnee'], ['Escalade', 26, 'escalade'], ['Ski de rando', 15, 'skirando'], ['Alpinisme', 10, 'alpinisme'], ['Trail', 8, 'trail'], ['VTT', 4, 'vtt'], ['Canyon', 3, 'canyon']];
+  const contenus = [
+    ['Actu — Le refuge du club fait peau neuve', 'Actualité', 'pub', '28/06/2026'],
+    ['Récit — Week-end initiation aux Écrins', 'Récit', 'pub', '21/06/2026'],
+    ['Page — Tarifs 2026-2027', 'Page', 'draft', '—'],
+    ['Actu — Créneaux jeunes : inscriptions', 'Actualité', 'draft', '—'],
+  ];
+  return `
+  <div class="member-head">
+    <div class="avatar" style="background:var(--txt)">LM</div>
+    <div><h1 style="font-size:24px">Administration du club</h1><span class="muted">Vue démo : Luc M., trésorier — rôles et permissions par fonction</span></div>
+  </div>
+  <div class="demo-note"><b>Point démo :</b> aucun équivalent aujourd'hui — les stats club n'existent nulle part, le contenu s'édite dans le CMS fédéral fermé (Séolan), et l'annuaire encadrants est une page statique. Ici : tableau de bord, gestion de contenu et annuaire administré au même endroit.</div>
+
+  <div class="section-head"><h2>Tableau de bord</h2><span class="muted">saison 2025-2026</span></div>
+  <div class="tile-grid">
+    <div class="card tile"><b>712</b><span>Adhérents</span><span class="trend">▲ +4 % vs 2025</span></div>
+    <div class="card tile"><b>152</b><span>Sorties organisées</span><span class="trend">▲ +11</span></div>
+    <div class="card tile"><b>78 %</b><span>Taux de remplissage</span><span class="trend">▲ +6 pts</span></div>
+    <div class="card tile"><b>63</b><span>Nouveaux membres</span><span class="trend">▲ +9</span></div>
+  </div>
+  <div class="card">
+    <b style="font-size:14px">Inscriptions aux sorties par activité</b>
+    <div style="margin-top:10px">${actBars.map(([label, pct, k]) => `
+      <div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${pct * 2.4}%;background:${ACTIVITIES[k].color}"></i></div><span class="muted">${pct} %</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Contenu du site</h2>
+    <button class="btn btn-primary" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="openModal('<h2>Nouveau contenu</h2><p>Éditeur simple (titre, texte, photos, catégorie) avec brouillon, relecture et publication planifiée. Actus, récits et pages fixes — sans passer par le CMS fédéral.</p><div class=actions><button class=\\'btn btn-primary\\' onclick=closeModal()>Compris</button></div>')">+ Nouveau</button></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="list">
+      <tr><th>Contenu</th><th>Type</th><th>Statut</th><th>Publié le</th><th></th></tr>
+      ${contenus.map(([t, ty, st, d]) => `<tr>
+        <td><b>${t}</b></td><td>${ty}</td>
+        <td><span class="st ${st}">${st === 'pub' ? 'Publié' : 'Brouillon'}</span></td><td>${d}</td>
+        <td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Éditer</button></td></tr>`).join('')}
+    </table>
+  </div>
+
+  <div class="section-head"><h2>Annuaire des encadrant·es (administration)</h2></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="list">
+      <tr><th>Encadrant·e</th><th>Activités</th><th>Brevets</th><th></th></tr>
+      ${ENCADRANTS.slice(0, 4).map(e => `<tr>
+        <td><b>${e.n}</b></td>
+        <td>${e.acts.map(k => ACTIVITIES[k].label).join(', ')}</td>
+        <td class="muted">${e.brevets.join(' · ')}</td>
+        <td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12.5px">Gérer</button></td></tr>`).join('')}
+      <tr><td colspan="4" class="muted">… ${ENCADRANTS.length - 4} autres — la page publique <a href="#/encadrants">Annuaire</a> reflète cet état en temps réel.</td></tr>
+    </table>
+  </div>`;
+}
+
+/* ---------- newsletter ---------- */
+function newsletterDemo() {
+  openModal(`
+    <h2>📬 Newsletter du club</h2>
+    <p>Le résumé mensuel : sorties à venir, récits, vie du club. Désinscription en un clic.</p>
+    <div class="form-row" style="margin-top:12px"><label>Email</label><input value="camille@exemple.fr"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="openModal('<div class=success-icon>✓</div><h2 style=text-align:center>Inscrit·e !</h2><p style=text-align:center>À bientôt dans votre boîte mail.</p><div class=actions style=justify-content:center><button class=\\'btn btn-primary\\' onclick=closeModal()>Fermer</button></div>')">S'inscrire</button>
+    </div>`);
+  return false;
+}
+
+/* ---------- pages à venir (incréments suivants) ---------- */
+function stub(title, inc, contenu) {
+  return `<div class="stub card">
+    <h1>${title}</h1>
+    <p class="muted">Cette section arrive dans l'<b>incrément ${inc}</b> de la maquette.</p>
+    <p style="max-width:520px;margin:14px auto 0">${contenu}</p>
+  </div>`;
+}
+
+/* =================== router =================== */
+const ROUTES = {
+  '': () => pageHome(),
+  'sorties': (q) => pageSorties(q),
+  'activites': () => pageActivites(),
+  'adhesion': () => pageAdhesion(),
+  'club': () => pageClub(),
+  'membre': () => pageMembre(),
+  'encadrant': () => pageEncadrant(),
+  'outils': () => pageOutils(),
+  'actus': (q) => pageActus(q),
+  'recits': (q) => pageRecits(q),
+  'encadrants': (q) => pageEncadrants(q),
+  'partenaires': () => pagePartenaires(),
+  'connexion': () => pageConnexion(),
+  'admin': () => pageAdmin(),
+};
+
+function render() {
+  const { path, q } = parseHash();
+  const [seg, arg] = path.split('/');
+  let html;
+  if (seg === 'sortie' && arg) html = pageSortie(arg);
+  else if (seg === 'actu' && arg) html = pageActu(arg);
+  else if (ROUTES[seg]) html = ROUTES[seg](q);
+  else html = pageHome();
+  app.innerHTML = html;
+  document.querySelectorAll('#mainnav a').forEach(a => {
+    const r = a.dataset.route;
+    a.classList.toggle('active', (seg || 'home') === r
+      || (seg === 'sortie' && r === 'sorties') || (seg === 'actu' && r === 'actus')
+      || (['recits', 'encadrants', 'partenaires'].includes(seg) && r === 'club')
+      || (['encadrant', 'admin', 'outils', 'connexion'].includes(seg) && r === 'membre'));
+  });
+  window.scrollTo(0, 0);
+}
+
+/* =================== modal =================== */
+function openModal(inner) {
+  document.getElementById('modal-root').innerHTML =
+    `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${inner}</div></div>`;
+}
+function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+
+document.getElementById('toggle-notes').addEventListener('change', e =>
+  document.body.classList.toggle('hide-notes', !e.target.checked));
+window.addEventListener('hashchange', render);
+render();
+
+/* =================== navigation entre versions (chrome méta) =================== */
+/* Alimenté par manifest.js (window.__MAQUETTE__). Absent en aperçu local → masqué.
+   Au changement de version, le hash courant est conservé : si la page existe dans
+   la version cible elle s'affiche, sinon le routeur retombe sur l'accueil de cette version. */
+(function initVersionNav() {
+  const m = window.__MAQUETTE__;
+  const el = document.getElementById('version-nav');
+  if (!m || !el || !Array.isArray(m.versions)) return;
+  const shortDate = (iso) => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' }); } catch { return ''; } };
+  const opts = m.versions
+    .slice().sort((a, b) => b.version - a.version)
+    .map(v => `<option value="${v.version}"${v.version === m.current ? ' selected' : ''}>Version ${v.version}${v.createdAt ? ' — ' + shortDate(v.createdAt) : ''}</option>`)
+    .join('');
+  el.innerHTML =
+    `<a class="vnav-btn" href="../index.html" title="Voir toutes les versions">← Versions</a>` +
+    `<select class="vnav-select" aria-label="Changer de version">${opts}</select>`;
+  el.hidden = false;
+  el.querySelector('.vnav-select').addEventListener('change', (e) => {
+    location.href = `../v${e.target.value}/index.html` + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
